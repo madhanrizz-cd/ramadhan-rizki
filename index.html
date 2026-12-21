@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Ramadhan Rizki Novri Purmayadi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       COLOR TOKENS — WARM IVORY & SAGE-TEAL
+       ========================================= */
+        :root {
+      --bg: #f7f6f3;
+      --bg-elev: #eeece7;
+      --surface: #ffffff;
+      --surface-soft: #f1efea;
+      --ink: #141416;
+      --ink-soft: #323236;
+      --muted: #5d5d63;
+      --line: rgba(20, 20, 22, 0.11);
+      --line-strong: rgba(20, 20, 22, 0.22);
+
+      --accent: #b81d24;          /* Editorial Crimson */
+      --accent-soft: #f9e8e9;
+      --accent-contrast: #ffffff;
+      --highlight: #d4383f;
+      --highlight-soft: #fceced;
+
+      --hero-word: rgba(184, 29, 36, 0.14);
+      --hero-word-stroke: rgba(184, 29, 36, 0.32);
+      --quote-bg: linear-gradient(155deg, #8f141b 0%, #5e0c11 58%, #34080b 100%);
+      --quote-ink: #f7f5f2;
+      --quote-muted: rgba(247, 245, 242, 0.8);
+      --quote-accent: #ff7a80;
+
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.09);
+      --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.14);
+
+      --font-display: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+      --font-script: 'Caveat', Georgia, cursive;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0b0c;              /* Matte Obsidian matching reference */
+      --bg-elev: #121214;
+      --surface: #141416;
+      --surface-soft: #1c1c20;
+      --ink: #f3f1ee;
+      --ink-soft: #d5d2cd;
+      --muted: #93908d;
+      --line: rgba(243, 241, 238, 0.1);
+      --line-strong: rgba(243, 241, 238, 0.2);
+
+      --accent: #d9262e;          /* Bold Reference Crimson */
+      --accent-soft: rgba(217, 38, 46, 0.15);
+      --accent-contrast: #ffffff;
+      --highlight: #ef4444;
+      --highlight-soft: rgba(239, 68, 68, 0.14);
+
+      --hero-word: rgba(200, 26, 33, 0.86);
+      --hero-word-stroke: rgba(217, 38, 46, 0.95);
+      --quote-bg: linear-gradient(155deg, #6e0f15 0%, #3b080c 58%, #1a0608 100%);
+      --quote-ink: #f7f5f2;
+      --quote-muted: rgba(247, 245, 242, 0.78);
+      --quote-accent: #ff5b62;
+
+      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.38);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.52);
+      --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.68);
+    }
+
+    /* =========================================
+       RESET & BASE
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .spark {
+      display: inline-block;
+      color: var(--highlight);
+      font-size: 0.95em;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    /* =========================================
+       TOP HEADER / NAV BAR
+       ========================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 246, 243, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    [data-theme="dark"] .topbar {
+      background: rgba(11, 11, 12, 0.88);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(184, 29, 36, 0.22);
+    }
+
+    [data-theme="dark"] .pulse-dot {
+      box-shadow: 0 0 0 3px rgba(217, 38, 46, 0.28);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .theme-icon-wrap {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface-soft);
+      color: var(--accent);
+    }
+
+    /* =========================================
+       HERO SECTION (REFERENCE-INSPIRED)
+       ========================================= */
+    .hero {
+      position: relative;
+      padding: 36px 0 64px;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .hero-backdrop-word {
+      position: relative;
+      text-align: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(3.6rem, 12.6vw, 11rem);
+      line-height: 0.84;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--hero-word);
+      -webkit-text-stroke: 1px var(--hero-word-stroke);
+      user-select: none;
+      pointer-events: none;
+      margin-bottom: -10%;
+      z-index: 1;
+      transition: color var(--transition);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.05fr 0.9fr 0.72fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-left {
+      padding-top: 24px;
+    }
+
+    .hero-script {
+      font-family: var(--font-script);
+      font-size: clamp(2rem, 3.6vw, 2.75rem);
+      color: var(--highlight);
+      line-height: 1;
+      margin-bottom: 4px;
+      transform: rotate(-2deg);
+      transform-origin: left center;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
+      line-height: 0.92;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero-role {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+
+    .hero-bio {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 40ch;
+      margin-bottom: 20px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .meta-badge svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* CENTER MONOGRAM / PHOTO SLOT */
+    .hero-center {
+      display: flex;
+      justify-content: center;
+    }
+
+    .portrait-card {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 3 / 3.85;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(160deg, var(--surface) 0%, var(--bg-elev) 100%);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .portrait-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .portrait-monogram {
+      position: relative;
+      z-index: 2;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: var(--quote-bg);
+      color: var(--quote-ink);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 14px 36px rgba(200, 26, 33, 0.38);
+      margin-bottom: 18px;
+      border: 3px solid var(--surface);
+    }
+
+    .portrait-name {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .portrait-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .portrait-tags {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .portrait-tags span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+
+    /* RIGHT KPI COLUMN */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .hero-quote-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quote-chip-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      display: grid;
+      place-items: center;
+      color: var(--highlight);
+      flex-shrink: 0;
+    }
+
+    .quote-chip-text {
+      font-size: 0.78rem;
+      line-height: 1.35;
+      color: var(--ink-soft);
+    }
+
+    .kpi-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .kpi-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kpi-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .kpi-num {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+      min-width: 68px;
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* =========================================
+       SECTION SHARED
+       ========================================= */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .section-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      transition: gap 0.2s ease;
+    }
+
+    .section-link:hover {
+      gap: 12px;
+    }
+
+    /* =========================================
+       PROJECTS / EXPERIENCE GRID (01-03)
+       ========================================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .project-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-elev);
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.05);
+    }
+
+    .project-period-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(245, 242, 236, 0.92);
+      color: #1d2629;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+    }
+
+    [data-theme="dark"] .project-period-pill {
+      background: rgba(11, 11, 12, 0.88);
+      color: #ece8e1;
+    }
+
+    .project-footer {
+      padding: 18px 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-top: auto;
+    }
+
+    .project-num {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .project-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .project-org {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .project-arrow {
+      color: var(--muted);
+      margin-top: 4px;
+      transition: transform 0.2s ease, color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .project-card:hover .project-arrow {
+      transform: translateX(4px);
+      color: var(--accent);
+    }
+
+    /* =========================================
+       3-COLUMN SPLIT: EDUCATION/SKILLS | PROCESS | QUOTE
+       ========================================= */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 0.85fr;
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .split-col {
+      padding: 34px 28px;
+      border-right: 1px solid var(--line);
+    }
+
+    .split-col:last-child {
+      border-right: none;
+    }
+
+    .sub-heading {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .micro-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--highlight);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .edu-item {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .edu-item:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    .edu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 2px;
+    }
+
+    .edu-degree {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .edu-year {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .edu-school {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .edu-score {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+      transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* WORK PROCESS TIMELINE */
+    .process-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 24px 38px 1fr;
+      gap: 12px;
+      align-items: start;
+      position: relative;
+    }
+
+    .process-num {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 8px;
+    }
+
+    .process-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .process-step:not(:last-child) .process-icon::after {
+      content: '';
+      position: absolute;
+      top: 38px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 28px;
+      background: var(--line-strong);
+    }
+
+    .process-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .process-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* QUOTE / HIGHLIGHT COLUMN */
+    .quote-col {
+      background: var(--quote-bg);
+      color: var(--quote-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 4rem;
+      line-height: 0.8;
+      color: var(--quote-accent);
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .quote-text {
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--quote-ink);
+      margin-bottom: 24px;
+    }
+
+    .quote-sign {
+      font-family: var(--font-script);
+      font-size: 2.3rem;
+      color: var(--quote-accent);
+      line-height: 1;
+      margin-bottom: 28px;
+    }
+
+    .quote-foot {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 16px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--quote-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* =========================================
+       PELATIHAN & ORGANISASI
+       ========================================= */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .two-col-records {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .training-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .training-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .training-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .training-cat {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .training-cat.brass {
+      background: var(--highlight-soft);
+      color: var(--highlight);
+    }
+
+    .training-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .org-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .org-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .org-item:first-of-type {
+      padding-top: 4px;
+    }
+
+    .org-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .org-role {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .org-name {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .org-year {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--highlight);
+    }
+
+    /* =========================================
+       FOOTER / CONTACT SECTION
+       ========================================= */
+    .contact-section {
+      padding: 68px 0 42px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      font-weight: 700;
+      line-height: 0.98;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .contact-copy {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 34ch;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-row:hover {
+      border-color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .contact-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .contact-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .contact-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-val {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* RIGHT SHOWCASE CARD IN FOOTER (THEME-ADAPTIVE) */
+    .showcase-mock {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mock-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mock-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--line-strong);
+    }
+
+    .mock-dots span:first-child { background: var(--accent); }
+    .mock-dots span:nth-child(2) { background: var(--highlight); }
+
+    .mock-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .mock-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mock-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mock-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .mock-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .mock-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .mock-fill.brass {
+      background: var(--highlight);
+    }
+
+    .footer-bottom {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       MODAL DETAIL PENGALAMAN
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(14, 19, 20, 0.62);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.22s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--bg-elev);
+    }
+
+    .modal-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(18, 23, 25, 0.78);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease;
+    }
+
+    .modal-close:hover {
+      transform: scale(1.08);
+    }
+
+    .modal-body {
+      padding: 24px 26px 28px;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .modal-org {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .modal-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    .modal-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--highlight);
+    }
+
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      z-index: 100;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-backdrop-word {
+        margin-bottom: -4%;
+      }
+
+      .hero-left {
+        padding-top: 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-script {
+        transform-origin: center;
+      }
+
+      .hero-meta-row,
+      .hero-cta-row {
+        justify-content: center;
+      }
+
+      .hero-right {
+        align-items: center;
+      }
+
+      .kpi-stack {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .kpi-item {
+        border-bottom: none;
+        padding-bottom: 0;
+        min-width: 150px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .split-col {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .split-col:last-child {
+        border-bottom: none;
+      }
+
+      .two-col-records,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .availability-pill {
+        display: none;
+      }
+
+      .training-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero {
+        padding: 24px 0 48px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#beranda" class="brand">
+        <span class="brand-title">Ramadhan Rizki</span>
+        <span class="brand-sub">Industrial Eng &bull; Manual QA</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#pengalaman">Pengalaman</a></li>
+        <li><a href="#keahlian">Pendidikan &amp; Alur</a></li>
+        <li><a href="#pelatihan">Pelatihan</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+
+      <div class="topbar-actions">
+        <span class="availability-pill">
+          <span class="pulse-dot"></span>
+          Open Entry-Level
+        </span>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode gelap atau terang">
+          <span class="theme-icon-wrap" id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">Mode Terang</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="beranda">
+      <div class="container">
+        <div class="hero-backdrop-word" aria-hidden="true">PORTFOLIO</div>
+
+        <div class="hero-grid">
+          <!-- LEFT: NAME & INTRO -->
+          <div class="hero-left">
+            <div class="hero-script">Halo, saya</div>
+            <h1 class="hero-name">Ramadhan<br />Rizki Novri</h1>
+            <p class="hero-role">Industrial Engineering &bull; Manual Testing QA &bull; Microsoft Excel &bull; Data Reporting</p>
+            <p class="hero-bio">
+              Lulusan S1 Teknik Industri yang tertarik pada Software Quality Assurance, pengelolaan data, dan perbaikan proses. Berpengalaman di administrasi proyek, pelaporan keuangan, dan monitoring inventaris.
+            </p>
+            <div class="hero-meta-row">
+              <span class="meta-badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Jatiwarna, Kota Bekasi
+              </span>
+              <span class="meta-badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                UNINDRA (S.T.)
+              </span>
+            </div>
+            <div class="hero-cta-row">
+              <a href="#pengalaman" class="btn-primary">
+                Lihat Pengalaman
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#kontak" class="btn-outline">Hubungi Saya</a>
+            </div>
+          </div>
+
+          <!-- CENTER: EDITORIAL MONOGRAM CARD
+               TIP GOOGLE SITES: Untuk mengganti dengan foto asli Anda,
+               ganti isi .portrait-card dengan:
+               <img src="URL_FOTO_ANDA" alt="Ramadhan Rizki Novri Purmayadi" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;" />
+          -->
+          <div class="hero-center">
+            <div class="portrait-card">
+              <svg class="portrait-pattern" viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="160" cy="170" r="120" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 6"/>
+                <circle cx="160" cy="170" r="88" stroke="currentColor" stroke-opacity="0.18"/>
+                <path d="M0 320 Q 80 280, 160 320 T 320 320" stroke="currentColor" stroke-opacity="0.14"/>
+                <path d="M0 350 Q 80 310, 160 350 T 320 350" stroke="currentColor" stroke-opacity="0.1"/>
+              </svg>
+              <div class="portrait-monogram">RR</div>
+              <div class="portrait-name">Ramadhan Rizki N. P.</div>
+              <div class="portrait-sub">Quality Assurance &amp; Data Reporting</div>
+              <div class="portrait-tags">
+                <span>Manual QA</span>
+                <span>Excel Pro</span>
+                <span>ISO 9001:2015</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: TAGLINE & KPI STACK -->
+          <div class="hero-right">
+            <div class="hero-quote-chip">
+              <span class="quote-chip-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+              </span>
+              <span class="quote-chip-text">Bekerja akurat, terstruktur, dan bertanggung jawab dalam setiap proses.</span>
+            </div>
+
+            <div class="kpi-stack">
+              <div class="kpi-item">
+                <span class="kpi-num">3</span>
+                <span class="kpi-label">Pengalaman Kerja<br />Project &amp; Operasional</span>
+              </div>
+              <div class="kpi-item">
+                <span class="kpi-num">9</span>
+                <span class="kpi-label">Pelatihan &amp;<br />Sertifikasi Daring</span>
+              </div>
+              <div class="kpi-item">
+                <span class="kpi-num">3.29</span>
+                <span class="kpi-label">IPK S1 Teknik<br />Industri (UNINDRA)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PENGALAMAN KERJA (SELECTED PROJECTS 01-03) -->
+    <section class="section" id="pengalaman">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Rekam Jejak <span class="spark">✦</span></span>
+            <h2 class="section-title">Pengalaman &amp; Proyek Pilihan</h2>
+          </div>
+          <a href="#pelatihan" class="section-link">
+            Lihat Pelatihan &amp; Organisasi
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3-COLUMN SPLIT: EDUCATION & SKILLS | WORK PROCESS | QUOTE -->
+    <section class="section" id="keahlian">
+      <div class="container">
+        <div class="split-grid">
+          <!-- COL 1: EDUCATION & SKILLS -->
+          <div class="split-col">
+            <h2 class="sub-heading">Pendidikan &amp; Kompetensi</h2>
+
+            <span class="micro-label">Pendidikan</span>
+            <div class="edu-item">
+              <div class="edu-top">
+                <span class="edu-degree">S1 Teknik Industri (S.T.)</span>
+                <span class="edu-year">2020 – 2024</span>
+              </div>
+              <div class="edu-school">Universitas Indraprasta PGRI</div>
+              <span class="edu-score">IPK 3.29</span>
+            </div>
+
+            <div class="edu-item">
+              <div class="edu-top">
+                <span class="edu-degree">Otomatisasi Tata Kelola Perkantoran</span>
+                <span class="edu-year">2017 – 2020</span>
+              </div>
+              <div class="edu-school">SMK Negeri 51 Jakarta</div>
+              <span class="edu-score">Nilai akhir 82.59</span>
+            </div>
+
+            <span class="micro-label">Kompetensi Utama</span>
+            <div class="skills-grid">
+              <span class="skill-pill">Microsoft Excel (Profesional)</span>
+              <span class="skill-pill">Quality Assurance &amp; Audit Mutu</span>
+              <span class="skill-pill">Analisis Data &amp; Laporan</span>
+              <span class="skill-pill">Pengadministrasian Dokumen</span>
+              <span class="skill-pill">Manajemen Keuangan</span>
+              <span class="skill-pill">Manajemen Operasional</span>
+              <span class="skill-pill">Canva &amp; Figma</span>
+              <span class="skill-pill">Problem Solver</span>
+            </div>
+          </div>
+
+          <!-- COL 2: WORK PROCESS -->
+          <div class="split-col">
+            <h2 class="sub-heading">Alur Kerja</h2>
+            <div class="process-list">
+              <div class="process-step">
+                <span class="process-num">01</span>
+                <span class="process-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <div>
+                  <div class="process-title">Identifikasi</div>
+                  <p class="process-desc">Memahami standar kerja, kebutuhan proyek, serta spesifikasi data atau dokumen.</p>
+                </div>
+              </div>
+
+              <div class="process-step">
+                <span class="process-num">02</span>
+                <span class="process-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                </span>
+                <div>
+                  <div class="process-title">Dokumentasi</div>
+                  <p class="process-desc">Menyusun pencatatan rapi, checklist mutu, dan template laporan di Microsoft Excel.</p>
+                </div>
+              </div>
+
+              <div class="process-step">
+                <span class="process-num">03</span>
+                <span class="process-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </span>
+                <div>
+                  <div class="process-title">Audit &amp; Verifikasi</div>
+                  <p class="process-desc">Memeriksa kesesuaian kode barang, rekonsiliasi kas, dan validasi hasil lapangan.</p>
+                </div>
+              </div>
+
+              <div class="process-step">
+                <span class="process-num">04</span>
+                <span class="process-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                </span>
+                <div>
+                  <div class="process-title">Pelaporan Data</div>
+                  <p class="process-desc">Menyajikan laporan berkala dan analisis tren untuk mendukung keputusan tim.</p>
+                </div>
+              </div>
+
+              <div class="process-step">
+                <span class="process-num">05</span>
+                <span class="process-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <div>
+                  <div class="process-title">Perbaikan Proses</div>
+                  <p class="process-desc">Mengevaluasi temuan untuk menjaga kualitas dan meningkatkan efisiensi operasional.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COL 3: QUOTE HIGHLIGHT -->
+          <div class="split-col quote-col">
+            <div>
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <p class="quote-text">
+                Ketelitian dalam data, disiplin pada standar mutu, dan kemauan untuk terus belajar adalah fondasi dari hasil kerja yang dapat diandalkan.
+              </p>
+              <div class="quote-sign">Ramadhan</div>
+            </div>
+            <div class="quote-foot">
+              <span>Terbuka untuk peluang entry-level</span>
+              <span aria-hidden="true">✦</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PELATIHAN & ORGANISASI -->
+    <section class="section" id="pelatihan">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Pengembangan Diri <span class="spark">✦</span></span>
+            <h2 class="section-title">Pelatihan &amp; Organisasi</h2>
+          </div>
+          <p class="section-sub">Rangkaian pelatihan daring di bidang Quality Assurance, Microsoft Excel, audit mutu ISO 9001:2015, dan manajemen proyek.</p>
+        </div>
+
+        <div class="two-col-records">
+          <!-- TRAINING LIST WITH FILTER -->
+          <div>
+            <div class="tabs-bar" id="trainingTabs" role="tablist" aria-label="Filter pelatihan">
+              <button type="button" class="tab-btn active" data-filter="all">Semua (9)</button>
+              <button type="button" class="tab-btn" data-filter="qa">QA &amp; Audit (4)</button>
+              <button type="button" class="tab-btn" data-filter="excel">Excel &amp; Data (4)</button>
+              <button type="button" class="tab-btn" data-filter="pm">Project Mgmt (1)</button>
+            </div>
+            <div class="training-grid" id="trainingGrid"></div>
+          </div>
+
+          <!-- ORGANIZATION PANEL -->
+          <aside class="org-panel">
+            <h3 class="sub-heading" style="font-size:1.2rem;margin-bottom:16px;">Pengalaman Organisasi</h3>
+            <div class="org-item">
+              <div class="org-role">Ketua Umum</div>
+              <div class="org-name">Remaja Islam Masjid Al-Falah Bambu Apus</div>
+              <span class="org-year">2025 – 2026</span>
+            </div>
+            <div class="org-item">
+              <div class="org-role">Wakil Ketua</div>
+              <div class="org-name">Gerakan Pemuda Berbagi Kebaikan</div>
+              <span class="org-year">2019 – 2022</span>
+            </div>
+            <div class="org-item">
+              <div class="org-role">Relawan Renovasi Sekolah</div>
+              <div class="org-name">Mosque Ranger</div>
+              <span class="org-year">2019</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / LET'S WORK TOGETHER -->
+    <section class="contact-section" id="kontak">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <span class="eyebrow">Kontak <span class="spark">✦</span></span>
+            <h2 class="contact-heading">Mari<br />Berkolaborasi</h2>
+            <p class="contact-copy">
+              Saat ini saya terbuka untuk peluang kerja entry-level di bidang Software QA, administrasi proyek, atau pelaporan data.
+            </p>
+            <a href="mailto:ramadhanrizkinovri@gmail.com" class="btn-primary">
+              Kirim Email
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
+              <div class="contact-text">
+                <div class="contact-label">Email</div>
+                <div class="contact-val">ramadhanrizkinovri@gmail.com</div>
+              </div>
+              <button type="button" class="copy-btn" data-copy="ramadhanrizkinovri@gmail.com" data-label="Email">Salin</button>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div class="contact-text">
+                <div class="contact-label">Telepon / WhatsApp</div>
+                <div class="contact-val">08558874608</div>
+              </div>
+              <button type="button" class="copy-btn" data-copy="08558874608" data-label="Nomor telepon">Salin</button>
+            </div>
+
+            <div class="contact-row">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </span>
+              <div class="contact-text">
+                <div class="contact-label">Domisili</div>
+                <div class="contact-val">Jatiwarna, Kota Bekasi</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- THEME-ADAPTIVE FOCUS SUMMARY CARD -->
+          <div class="showcase-mock" aria-label="Ringkasan fokus keahlian">
+            <div class="mock-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="mock-title">Fokus Kompetensi</div>
+            <div class="mock-bars">
+              <div class="mock-bar-row">
+                <div class="mock-bar-label"><span>Microsoft Excel &amp; Pelaporan</span><span>Profesional</span></div>
+                <div class="mock-track"><div class="mock-fill" style="width:94%"></div></div>
+              </div>
+              <div class="mock-bar-row">
+                <div class="mock-bar-label"><span>Manual QA &amp; Audit Mutu</span><span>4 Pelatihan</span></div>
+                <div class="mock-track"><div class="mock-fill" style="width:86%"></div></div>
+              </div>
+              <div class="mock-bar-row">
+                <div class="mock-bar-label"><span>Administrasi &amp; Keuangan</span><span>2+ Tahun</span></div>
+                <div class="mock-track"><div class="mock-fill brass" style="width:90%"></div></div>
+              </div>
+              <div class="mock-bar-row">
+                <div class="mock-bar-label"><span>Canva &amp; Figma</span><span>Pendukung</span></div>
+                <div class="mock-track"><div class="mock-fill brass" style="width:72%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer-bottom">
+          <span>&copy; 2026 Ramadhan Rizki Novri Purmayadi. Seluruh data bersumber dari CV resmi.</span>
+          <span>Portfolio Pribadi &bull; Mode Gelap &amp; Terang</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DETAIL PENGALAMAN -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-media">
+        <img id="modalImg" src="" alt="" />
+        <button type="button" class="modal-close" id="modalClose" aria-label="Tutup detail pengalaman">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="training-cat" id="modalType"></span>
+          <span class="training-cat brass" id="modalPeriod"></span>
+        </div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="modal-org" id="modalOrg"></div>
+        <ul class="modal-list" id="modalPoints"></ul>
+        <div class="modal-tags" id="modalTags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================
+    // DATA (100% GROUNDED IN UPLOADED CV)
+    // =========================================
+    const EXPERIENCES = [
+      {
+        id: "hisense",
+        num: "01",
+        title: "Admin Project — Event Project Hisense",
+        shortTitle: "Event Project Hisense",
+        org: "PT Nusantara Express Transportindo",
+        type: "Project-Based",
+        period: "Sep – Des 2025",
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%231b1b1f'/><stop offset='100%' stop-color='%233d0c11'/></linearGradient></defs><rect width='640' height='480' fill='url(%23g)'/><rect x='110' y='105' width='420' height='235' rx='10' fill='%230c0c0e' stroke='%23d9262e' stroke-width='3' opacity='0.9'/><rect x='136' y='132' width='220' height='14' rx='4' fill='%23f3f1ee' opacity='0.85'/><rect x='136' y='162' width='368' height='8' rx='4' fill='%2393908d' opacity='0.4'/><rect x='136' y='182' width='300' height='8' rx='4' fill='%2393908d' opacity='0.4'/><rect x='136' y='225' width='90' height='75' rx='6' fill='%23d9262e' opacity='0.28'/><rect x='244' y='225' width='90' height='75' rx='6' fill='%23f3f1ee' opacity='0.1'/><rect x='352' y='225' width='152' height='75' rx='6' fill='%23f3f1ee' opacity='0.1'/><text x='320' y='395' font-family='Arial,sans-serif' font-size='22' font-weight='700' letter-spacing='4' fill='%23f3f1ee' text-anchor='middle' opacity='0.9'>IFP PROJECT MONITORING</text></svg>",
+        imageAlt: "Ruang rapat modern dengan layar Interactive Flat Panel",
+        points: [
+          "Mengarahkan dan mengoordinasikan teknisi dalam pemasangan unit IFP agar proyek berjalan sesuai standar.",
+          "Menyusun laporan monitoring berkala perkembangan pemasangan unit IFP di lapangan.",
+          "Meninjau dan merevisi dokumen administratif dari direktorat atau kementerian terkait."
+        ],
+        tags: ["Koordinasi Teknisi", "Monitoring IFP", "Dokumen Administrasi", "Pelaporan Berkala"]
+      },
+      {
+        id: "coffith",
+        num: "02",
+        title: "Bagian Keuangan — COFFITH Café and Kitchen",
+        shortTitle: "COFFITH Café & Kitchen",
+        org: "COFFITH Café and Kitchen",
+        type: "Freelance / Kontrak",
+        period: "Sep 2023 – Jul 2025",
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%2317171a'/><stop offset='100%' stop-color='%234a0e14'/></linearGradient></defs><rect width='640' height='480' fill='url(%23g)'/><rect x='120' y='110' width='400' height='220' rx='12' fill='%23101012' stroke='%23ffffff' stroke-opacity='0.14'/><polyline points='155,270 225,220 295,240 375,175 450,195 490,145' fill='none' stroke='%23d9262e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><circle cx='225' cy='220' r='6' fill='%23f3f1ee'/><circle cx='375' cy='175' r='6' fill='%23f3f1ee'/><circle cx='490' cy='145' r='7' fill='%23d9262e'/><text x='320' y='395' font-family='Arial,sans-serif' font-size='22' font-weight='700' letter-spacing='4' fill='%23f3f1ee' text-anchor='middle' opacity='0.9'>FINANCE &amp; INVENTORY</text></svg>",
+        imageAlt: "Meja kafe estetik dengan cangkir kopi dan buku catatan keuangan",
+        points: [
+          "Mencatat keuangan harian dan merekonsiliasi kas operasional kafe.",
+          "Menyusun laporan laba rugi bulanan serta laporan inventaris kitchen.",
+          "Menganalisis data pengeluaran dan tren penjualan untuk mengoptimalkan profitabilitas."
+        ],
+        tags: ["Rekonsiliasi Kas", "Laporan Laba Rugi", "Inventaris Kitchen", "Analisis Data"]
+      },
+      {
+        id: "idola",
+        num: "03",
+        title: "Staff Warehouse Distribution Center",
+        shortTitle: "Warehouse Distribution",
+        org: "PT Idola Cahaya Semesta",
+        type: "Part-Time",
+        period: "Mei – Agustus 2025",
+        image: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23141417'/><stop offset='100%' stop-color='%232e0b0f'/></linearGradient></defs><rect width='640' height='480' fill='url(%23g)'/><g fill='%23f3f1ee' opacity='0.14' stroke='%23d9262e' stroke-opacity='0.5' stroke-width='2'><rect x='130' y='115' width='115' height='95' rx='8'/><rect x='262' y='115' width='115' height='95' rx='8'/><rect x='394' y='115' width='115' height='95' rx='8'/><rect x='130' y='230' width='115' height='95' rx='8'/><rect x='262' y='230' width='115' height='95' rx='8'/><rect x='394' y='230' width='115' height='95' rx='8'/></g><rect x='262' y='115' width='115' height='95' rx='8' fill='%23d9262e' opacity='0.4'/><text x='320' y='395' font-family='Arial,sans-serif' font-size='22' font-weight='700' letter-spacing='4' fill='%23f3f1ee' text-anchor='middle' opacity='0.9'>WAREHOUSE &amp; SUPPLY</text></svg>",
+        imageAlt: "Lorong gudang distribusi modern dengan rak kotak tertata rapi",
+        points: [
+          "Menerima barang supplier, memberi label harga, dan menata ke etalase sesuai tipe.",
+          "Mengemas barang sesuai kebutuhan toko, memeriksa kode barang, dan memastikan kesesuaian dengan data supply.",
+          "Memuat barang ke kendaraan pengiriman menuju toko tujuan."
+        ],
+        tags: ["Verifikasi Kode", "Kontrol Supply", "Labeling", "Operasional Gudang"]
+      }
+    ];
+
+    const TRAININGS = [
+      { title: "Auditor Internal ISO 9001:2015", cat: "qa", label: "QA & Audit", brass: false },
+      { title: "QA Test Technique", cat: "qa", label: "QA & Audit", brass: false },
+      { title: "QA Introduction", cat: "qa", label: "QA & Audit", brass: false },
+      { title: "QA in Software Development Life Cycle (SDLC)", cat: "qa", label: "QA & Audit", brass: false },
+      { title: "Analisis Data Excel", cat: "excel", label: "Excel & Data", brass: true },
+      { title: "Portfolio in MS Excel", cat: "excel", label: "Excel & Data", brass: true },
+      { title: "Microsoft Excel Intermediate", cat: "excel", label: "Excel & Data", brass: true },
+      { title: "Microsoft Excel Basic", cat: "excel", label: "Excel & Data", brass: true },
+      { title: "Jago Project Management dari Nol", cat: "pm", label: "Project Mgmt", brass: false }
+    ];
+
+    // =========================================
+    // THEME TOGGLE (SAFE FOR GOOGLE SITES)
+    // =========================================
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+
+    const MOON_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    const SUN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      if (theme === "dark") {
+        themeIcon.innerHTML = SUN_SVG;
+        themeLabel.textContent = "Mode Terang";
+      } else {
+        themeIcon.innerHTML = MOON_SVG;
+        themeLabel.textContent = "Mode Gelap";
+      }
+      try {
+        localStorage.setItem("portfolio_theme", theme);
+      } catch (e) {
+        // Safe fallback inside restricted iframes
+      }
+    }
+
+    (function initTheme() {
+      let saved = "dark";
+      try {
+        const stored = localStorage.getItem("portfolio_theme");
+        if (stored === "dark" || stored === "light") saved = stored;
+      } catch (e) {
+        saved = "dark";
+      }
+      applyTheme(saved);
+    })();
+
+    themeToggle.addEventListener("click", function () {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // =========================================
+    // RENDER EXPERIENCE CARDS
+    // =========================================
+    const projectsGrid = document.getElementById("projectsGrid");
+
+    function renderProjects() {
+      projectsGrid.innerHTML = EXPERIENCES.map(function (exp) {
+        return (
+          '<button type="button" class="project-card" data-id="' + exp.id + '">' +
+            '<div class="project-thumb">' +
+              '<img src="' + exp.image + '" alt="' + exp.imageAlt + '" loading="lazy" />' +
+              '<span class="project-period-pill">' + exp.period + '</span>' +
+            '</div>' +
+            '<div class="project-footer">' +
+              '<span class="project-num">' + exp.num + '</span>' +
+              '<div class="project-info">' +
+                '<div class="project-title">' + exp.shortTitle + '</div>' +
+                '<div class="project-org">' + exp.org + ' &bull; ' + exp.type + '</div>' +
+              '</div>' +
+              '<span class="project-arrow" aria-hidden="true">' +
+                '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>' +
+              '</span>' +
+            '</div>' +
+          '</button>'
+        );
+      }).join("");
+    }
+
+    renderProjects();
+
+    // =========================================
+    // MODAL HANDLERS
+    // =========================================
+    const modal = document.getElementById("projectModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalType = document.getElementById("modalType");
+    const modalPeriod = document.getElementById("modalPeriod");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalOrg = document.getElementById("modalOrg");
+    const modalPoints = document.getElementById("modalPoints");
+    const modalTags = document.getElementById("modalTags");
+    const modalClose = document.getElementById("modalClose");
+
+    function openModal(id) {
+      const exp = EXPERIENCES.find(function (item) { return item.id === id; });
+      if (!exp) return;
+      modalImg.src = exp.image;
+      modalImg.alt = exp.imageAlt;
+      modalType.textContent = exp.type;
+      modalPeriod.textContent = exp.period;
+      modalTitle.textContent = exp.title;
+      modalOrg.textContent = exp.org;
+      modalPoints.innerHTML = exp.points.map(function (p) { return "<li>" + p + "</li>"; }).join("");
+      modalTags.innerHTML = exp.tags.map(function (t) { return '<span class="skill-pill">' + t + "</span>"; }).join("");
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    projectsGrid.addEventListener("click", function (e) {
+      const card = e.target.closest(".project-card");
+      if (card) openModal(card.getAttribute("data-id"));
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+    });
+
+    // =========================================
+    // RENDER & FILTER TRAININGS
+    // =========================================
+    const trainingGrid = document.getElementById("trainingGrid");
+    const trainingTabs = document.getElementById("trainingTabs");
+
+    function renderTrainings(filter) {
+      const items = filter === "all"
+        ? TRAININGS
+        : TRAININGS.filter(function (t) { return t.cat === filter; });
+
+      trainingGrid.innerHTML = items.map(function (t) {
+        return (
+          '<article class="training-card">' +
+            '<span class="training-cat' + (t.brass ? " brass" : "") + '">' + t.label + '</span>' +
+            '<div class="training-title">' + t.title + '</div>' +
+          '</article>'
+        );
+      }).join("");
+    }
+
+    renderTrainings("all");
+
+    trainingTabs.addEventListener("click", function (e) {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      const filter = btn.getAttribute("data-filter");
+      trainingTabs.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderTrainings(filter);
+    });
+
+    // =========================================
+    // COPY TO CLIPBOARD + TOAST
+    // =========================================
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(label + " disalin: " + text);
+        }).catch(function () {
+          fallbackCopy(text, label);
+        });
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(label + " disalin: " + text);
+      } catch (err) {
+        showToast("Gagal menyalin otomatis. Silakan salin manual.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    document.querySelectorAll(".copy-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label"));
+      });
+    });
+  </script>
+</body>
+</html>
